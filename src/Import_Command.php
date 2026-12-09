@@ -91,7 +91,7 @@ class Import_Command extends WP_CLI_Command {
 		}
 
 		/**
-		 * @var array{authors: 'create'|'mappings.csv'|'skip', skip: array<string>, rewrite_urls: bool, importer: class-string<WP_Import>, 'source-dir': string} $assoc_args
+		 * @var array{authors: 'create'|'mappings.csv'|'skip', skip: list<string>, rewrite_urls: ?bool, importer: class-string<WP_Import>, 'source-dir': string} $assoc_args
 		 */
 
 		$source_dir = $assoc_args['source-dir'];
