@@ -84,7 +84,7 @@ class Import_Command extends WP_CLI_Command {
 		);
 		$assoc_args = wp_parse_args( $assoc_args, $defaults );
 
-		if ( ! is_array( $assoc_args['skip'] ) ) {
+		if ( is_string( $assoc_args['skip'] ) ) {
 			$assoc_args['skip'] = explode( ',', $assoc_args['skip'] );
 		}
 
@@ -695,7 +695,7 @@ class Import_Command extends WP_CLI_Command {
 	/**
 	 * Suggests a blog user based on the levenshtein distance.
 	 *
-	 * @return string|\WP_User
+	 * @return string
 	 */
 	private function suggest_user( $author_user_login, $author_user_email = '' ) {
 
