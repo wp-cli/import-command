@@ -51,6 +51,9 @@ Feature: Import content.
     When I run `wp import {EXPORT_FILE} --authors=skip --skip=image_resize`
     Then STDOUT should not be empty
 
+    When I run `wp import {EXPORT_FILE} --authors=skip --no-skip`
+    Then STDOUT should not be empty
+
   @require-wp-5.2 @require-mysql
   Scenario: Export and import a directory of files
     Given a WP install

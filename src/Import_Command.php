@@ -86,6 +86,8 @@ class Import_Command extends WP_CLI_Command {
 
 		if ( is_string( $assoc_args['skip'] ) ) {
 			$assoc_args['skip'] = explode( ',', $assoc_args['skip'] );
+		} elseif ( ! is_array( $assoc_args['skip'] ) ) {
+			$assoc_args['skip'] = [];
 		}
 
 		/**
