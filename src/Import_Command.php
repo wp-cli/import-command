@@ -84,12 +84,14 @@ class Import_Command extends WP_CLI_Command {
 		);
 		$assoc_args = wp_parse_args( $assoc_args, $defaults );
 
-		if ( ! is_array( $assoc_args['skip'] ) ) {
+		if ( is_string( $assoc_args['skip'] ) ) {
 			$assoc_args['skip'] = explode( ',', $assoc_args['skip'] );
+		} elseif ( ! is_array( $assoc_args['skip'] ) ) {
+			$assoc_args['skip'] = [];
 		}
 
 		/**
-		 * @var array{authors: 'create'|'mappings.csv'|'skip', skip: array<string>, rewrite_urls: bool, importer: class-string<WP_Import>, 'source-dir': string} $assoc_args
+		 * @var array{authors: 'create'|'mappings.csv'|'skip', skip: list<string>, rewrite_urls: ?bool, importer: class-string<WP_Import>, 'source-dir': string} $assoc_args
 		 */
 
 		$source_dir = $assoc_args['source-dir'];
@@ -695,7 +697,7 @@ class Import_Command extends WP_CLI_Command {
 	/**
 	 * Suggests a blog user based on the levenshtein distance.
 	 *
-	 * @return string|\WP_User
+	 * @return string
 	 */
 	private function suggest_user( $author_user_login, $author_user_email = '' ) {
 
