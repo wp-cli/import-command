@@ -70,7 +70,7 @@ Feature: Import content.
       """
 
     When I run `wp export --dir=export-posts --post_type=post`
-    And I run `wp export --dir=export-pages --post_type=page`
+    And I run `wp export --dir=export-pages --post_type=page --filename_format={site}.wordpress.{date}.{n}.wxr`
     Then STDOUT should not be empty
 
     When I run `wp site empty --yes`
@@ -96,7 +96,11 @@ Feature: Import content.
 
     When I run `wp import export-posts --authors=skip --skip=image_resize`
     And I run `wp import export-pages --authors=skip --skip=image_resize`
-    Then STDOUT should not be empty
+    Then STDERR should not contain:
+      """
+      No files found in the import directory
+      """
+    And STDOUT should not be empty
 
     When I run `wp post list --post_type=post,page --format=count`
     Then STDOUT should be:
