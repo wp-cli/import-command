@@ -184,18 +184,19 @@ class Import_Command extends WP_CLI_Command {
 			}
 
 			if ( is_dir( $arg ) ) {
-				$dir   = WP_CLI\Path::trailingslashit( $arg );
-				$files = glob( $dir . '*.wxr' );
-				if ( ! empty( $files ) ) {
-					$new_args = array_merge( $new_args, $files );
+				$dir       = WP_CLI\Path::trailingslashit( $arg );
+				$wxr_files = glob( $dir . '*.wxr' );
+				$xml_files = glob( $dir . '*.xml' );
+
+				if ( ! empty( $wxr_files ) ) {
+					$new_args = array_merge( $new_args, $wxr_files );
 				}
 
-				$files = glob( $dir . '*.xml' );
-				if ( ! empty( $files ) ) {
-					$new_args = array_merge( $new_args, $files );
+				if ( ! empty( $xml_files ) ) {
+					$new_args = array_merge( $new_args, $xml_files );
 				}
 
-				if ( empty( $files ) ) {
+				if ( empty( $wxr_files ) && empty( $xml_files ) ) {
 					WP_CLI::warning( "No files found in the import directory '$arg'." );
 				}
 			} else {
