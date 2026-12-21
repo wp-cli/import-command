@@ -194,8 +194,8 @@ class Import_Command extends WP_CLI_Command {
 					]
 				);
 
-				$wxr_files = glob( $dir . '*.wxr' );
-				$xml_files = glob( $dir . '*.xml' );
+				$wxr_files = glob( $dir . '*.wxr', GLOB_NOESCAPE );
+				$xml_files = glob( $dir . '*.xml', GLOB_NOESCAPE );
 
 				if ( ! empty( $wxr_files ) ) {
 					$new_args = array_merge( $new_args, $wxr_files );

@@ -145,8 +145,8 @@ Feature: Import content.
     When I run `wp plugin install wordpress-importer --activate`
     Then STDERR should be empty
 
-    When I run `mv export "export[1]"`
-    And I run `wp import "export[1]" --authors=skip --skip=image_resize`
+    When I run `mv export 'export\[1]'`
+    And I run `wp import 'export\[1]' --authors=skip --skip=image_resize`
     Then STDOUT should not be empty
     And STDERR should be empty
 
