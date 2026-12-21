@@ -184,7 +184,16 @@ class Import_Command extends WP_CLI_Command {
 			}
 
 			if ( is_dir( $arg ) ) {
-				$dir       = WP_CLI\Path::trailingslashit( $arg );
+				// Treat the directory name literally, even when it contains glob metacharacters.
+				$dir = strtr(
+					WP_CLI\Path::trailingslashit( $arg ),
+					[
+						'[' => '[[]',
+						'*' => '[*]',
+						'?' => '[?]',
+					]
+				);
+
 				$wxr_files = glob( $dir . '*.wxr' );
 				$xml_files = glob( $dir . '*.xml' );
 
