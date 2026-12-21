@@ -147,11 +147,9 @@ Feature: Import content.
 
     When I run `mkdir parent`
     And I run `mv export 'parent/export\[1]'`
-    And I run `chmod 111 parent`
-    And I run `wp import 'parent/export\[1]' --authors=skip --skip=image_resize`
+    And I run `trap 'chmod 700 parent' EXIT; chmod 111 parent && wp import 'parent/export\[1]' --authors=skip --skip=image_resize`
     Then STDOUT should not be empty
     And STDERR should be empty
-    And I run `chmod 700 parent`
 
     When I run `wp post list --post_type=post,page --format=count`
     Then STDOUT should be:
