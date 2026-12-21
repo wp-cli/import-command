@@ -145,10 +145,13 @@ Feature: Import content.
     When I run `wp plugin install wordpress-importer --activate`
     Then STDERR should be empty
 
-    When I run `mv export 'export\[1]'`
-    And I run `wp import 'export\[1]' --authors=skip --skip=image_resize`
+    When I run `mkdir parent`
+    And I run `mv export 'parent/export\[1]'`
+    And I run `chmod 111 parent`
+    And I run `wp import 'parent/export\[1]' --authors=skip --skip=image_resize`
     Then STDOUT should not be empty
     And STDERR should be empty
+    And I run `chmod 700 parent`
 
     When I run `wp post list --post_type=post,page --format=count`
     Then STDOUT should be:
