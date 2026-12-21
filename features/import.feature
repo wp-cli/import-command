@@ -164,7 +164,7 @@ Feature: Import content.
     And I run `wp export --dir="parent/export[1]" --post_type=post`
     And I run `wp site empty --yes`
 
-    When I try `trap 'chmod 700 parent' EXIT; chmod 111 parent && wp import "parent/export[1]" --authors=skip --skip=image_resize`
+    When I try `trap 'chmod 700 parent' EXIT; chmod 111 parent && ! ls parent >/dev/null 2>&1 && wp import "parent/export[1]" --authors=skip --skip=image_resize`
     Then STDERR should be empty
     And the return code should be 0
 
