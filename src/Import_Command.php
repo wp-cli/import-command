@@ -616,7 +616,7 @@ class Import_Command extends WP_CLI_Command {
 		 */
 		// TODO: Fix type upstream.
 		// @phpstan-ignore varTag.nativeType
-		foreach ( new \WP_CLI\Iterators\CSV( $file ) as $i => $author ) {
+		foreach ( new \WP_CLI\Iterators\CSV( $file ) as $author ) {
 			if ( ! array_key_exists( 'old_user_login', $author ) || ! array_key_exists( 'new_user_login', $author ) ) {
 				return new WP_Error( 'invalid-author-mapping', "Author mapping file isn't properly formatted." );
 			}
@@ -691,6 +691,9 @@ class Import_Command extends WP_CLI_Command {
 				'user_email' => '',
 				'user_pass'  => wp_generate_password(),
 			);
+			/**
+			 * @var array{user_login: string, user_email: string, user_pass: string, display_name?: string, first_name?: string, last_name?: string} $user
+			 */
 			$user = array_merge( $user, (array) $author );
 
 			$user_id = wp_insert_user( $user );
