@@ -184,9 +184,24 @@ class Import_Command extends WP_CLI_Command {
 			}
 
 			if ( is_dir( $arg ) ) {
+				// Read the directory directly. Globbing a bracketed path can require listing its parent.
 				$dir       = WP_CLI\Path::trailingslashit( $arg );
-				$wxr_files = glob( $dir . '*.wxr' );
-				$xml_files = glob( $dir . '*.xml' );
+				$entries   = is_readable( $dir ) ? scandir( $dir ) : false;
+				$wxr_files = [];
+				$xml_files = [];
+
+				foreach ( false === $entries ? [] : $entries as $entry ) {
+					if ( '.' === $entry[0] ) {
+						continue;
+					}
+
+					$extension = substr( $entry, -4 );
+					if ( '.wxr' === $extension && is_file( $dir . $entry ) ) {
+						$wxr_files[] = $dir . $entry;
+					} elseif ( '.xml' === $extension && is_file( $dir . $entry ) ) {
+						$xml_files[] = $dir . $entry;
+					}
+				}
 
 				if ( ! empty( $wxr_files ) ) {
 					$new_args = array_merge( $new_args, $wxr_files );

@@ -145,7 +145,8 @@ Feature: Import content.
     When I run `wp plugin install wordpress-importer --activate`
     Then STDERR should be empty
 
-    When I run `wp import export --authors=skip --skip=image_resize`
+    When I run `mv export "export[1]"`
+    And I run `wp import "export[1]" --authors=skip --skip=image_resize`
     Then STDOUT should not be empty
     And STDERR should be empty
 
@@ -153,6 +154,24 @@ Feature: Import content.
     Then STDOUT should be:
       """
       2
+      """
+
+  @require-wp-5.2 @require-mysql @skip-windows
+  Scenario: Import a directory whose parent cannot be listed
+    Given a WP install
+    And I run `wp plugin install wordpress-importer --activate`
+    And I run `mkdir -p "parent/export[1]"`
+    And I run `wp export --dir="parent/export[1]" --post_type=post`
+    And I run `wp site empty --yes`
+
+    When I try `trap 'chmod 700 parent' EXIT; chmod 111 parent && ! ls parent >/dev/null 2>&1 && wp import "parent/export[1]" --authors=skip --skip=image_resize`
+    Then STDERR should be empty
+    And the return code should be 0
+
+    When I run `wp post list --post_type=post --format=count`
+    Then STDOUT should be:
+      """
+      1
       """
 
   @require-wp-5.2 @require-mysql
