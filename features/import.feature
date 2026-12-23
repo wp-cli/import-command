@@ -157,6 +157,34 @@ Feature: Import content.
       """
 
   @require-wp-5.2 @require-mysql @skip-windows
+  Scenario: Skip unreadable files in an import directory
+    Given a WP install
+    And I run `wp plugin install wordpress-importer --activate`
+    And I run `wp site empty --yes`
+    And I run `wp post generate --count=1`
+    And I run `mkdir export && touch export/locked.wxr && chmod 000 export/locked.wxr`
+
+    When I try `wp import export --authors=skip`
+    Then STDERR should contain:
+      """
+      Cannot read file 'export/locked.wxr'.
+      """
+    And the return code should be 1
+
+    When I run `wp export --dir=export --post_type=post`
+    And I run `wp site empty --yes`
+    And I run `wp import export --authors=skip`
+    Then STDERR should contain:
+      """
+      Cannot read file 'export/locked.wxr'.
+      """
+    When I run `wp post list --post_type=post --format=count`
+    Then STDOUT should be:
+      """
+      1
+      """
+
+  @require-wp-5.2 @require-mysql @skip-windows
   Scenario: Import a directory whose parent cannot be listed
     Given a WP install
     And I run `wp plugin install wordpress-importer --activate`
