@@ -203,12 +203,13 @@ class Import_Command extends WP_CLI_Command {
 					}
 				}
 
-				if ( ! empty( $wxr_files ) ) {
-					$new_args = array_merge( $new_args, $wxr_files );
-				}
+				foreach ( array_merge( $wxr_files, $xml_files ) as $file ) {
+					if ( ! is_readable( $file ) ) {
+						WP_CLI::warning( "Cannot read file '$file'." );
+						continue;
+					}
 
-				if ( ! empty( $xml_files ) ) {
-					$new_args = array_merge( $new_args, $xml_files );
+					$new_args[] = $file;
 				}
 
 				if ( empty( $wxr_files ) && empty( $xml_files ) ) {
