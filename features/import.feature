@@ -173,11 +173,12 @@ Feature: Import content.
 
     When I run `wp export --dir=export --post_type=post`
     And I run `wp site empty --yes`
-    And I run `wp import export --authors=skip`
+    And I try `wp import export --authors=skip`
     Then STDERR should contain:
       """
       Cannot read file 'export/locked.wxr'.
       """
+    And the return code should be 0
     When I run `wp post list --post_type=post --format=count`
     Then STDOUT should be:
       """
