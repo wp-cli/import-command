@@ -1,0 +1,9 @@
+# Opts this package into the static analysis of the PHP blocks in its feature files.
+#
+# The defaults in `wp-cli/wp-cli-tests` (`phpstan/feature-files.neon`) are applied
+# first, so this file only needs to hold package-specific overrides.
+
+parameters:
+	scanDirectories:
+		# Provide `WP_Import` (from the dev dependency) for custom importer fixtures, matching `phpstan.neon.dist`.
+		- vendor/wordpress/wordpress-importer/src
