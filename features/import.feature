@@ -584,21 +584,63 @@ Feature: Import content.
       """
       wordpress-importer
       """
+    And I run `wp site empty --yes`
+    And that HTTP requests to https://example.com/theme-preview.xml will respond with:
+      """
+      HTTP/1.1 200 OK
 
-    When I run `wp import https://raw.githubusercontent.com/WordPress/theme-test-data/b47acf980696897936265182cb684dca648476c7/theme-preview.xml --authors=skip`
+      <?xml version="1.0" encoding="UTF-8"?>
+      <rss version="2.0"
+        xmlns:excerpt="http://wordpress.org/export/1.2/excerpt/"
+        xmlns:content="http://purl.org/rss/1.0/modules/content/"
+        xmlns:wfw="http://wellformedweb.org/CommentAPI/"
+        xmlns:dc="http://purl.org/dc/elements/1.1/"
+        xmlns:wp="http://wordpress.org/export/1.2/">
+        <channel>
+          <title>Theme Preview</title>
+          <wp:wxr_version>1.2</wp:wxr_version>
+          <item>
+            <title>Imported from a URL</title>
+            <dc:creator><![CDATA[admin]]></dc:creator>
+            <content:encoded><![CDATA[Hello]]></content:encoded>
+            <excerpt:encoded><![CDATA[]]></excerpt:encoded>
+            <wp:post_id>1</wp:post_id>
+            <wp:post_date>2024-01-01 00:00:00</wp:post_date>
+            <wp:post_date_gmt>2024-01-01 00:00:00</wp:post_date_gmt>
+            <wp:comment_status>open</wp:comment_status>
+            <wp:ping_status>open</wp:ping_status>
+            <wp:post_name>imported-from-a-url</wp:post_name>
+            <wp:status>publish</wp:status>
+            <wp:post_parent>0</wp:post_parent>
+            <wp:menu_order>0</wp:menu_order>
+            <wp:post_type>post</wp:post_type>
+            <wp:post_password></wp:post_password>
+            <wp:is_sticky>0</wp:is_sticky>
+          </item>
+        </channel>
+      </rss>
+      """
+
+    When I run `wp import https://example.com/theme-preview.xml --authors=skip`
     Then STDOUT should contain:
       """
       Starting the import process...
       """
     And STDOUT should contain:
       """
-      Downloading 'https://raw.githubusercontent.com/WordPress/theme-test-data/b47acf980696897936265182cb684dca648476c7/theme-preview.xml'...
+      Downloading 'https://example.com/theme-preview.xml'...
       """
     And STDOUT should contain:
       """
-      Finished importing from 'https://raw.githubusercontent.com/WordPress/theme-test-data/b47acf980696897936265182cb684dca648476c7/theme-preview.xml' file.
+      Finished importing from 'https://example.com/theme-preview.xml' file.
       """
     And STDERR should be empty
+
+    When I run `wp post list --post_type=post --field=post_title`
+    Then STDOUT should be:
+      """
+      Imported from a URL
+      """
 
   @require-wp-5.2 @require-mysql
   Scenario: Import attachments from a local source directory
